@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CBT Fisika — Cyberpunk Futuristic</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@600;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cyber-grid"></div>
+  <div class="cyber-scanline"></div>
+  
+  <div class="wrap">
+ <header class="topbar">
+  <div class="brand">
+    <div class="logo">
+      <div class="cyber-core"></div>
+    </div>
+    <div class="brand-text">
+      <div class="title glitch" data-text="TKA FISIKA — UJIAN">TKA FISIKA — UJIAN</div>
+      <div class="subtitle glitch-sub" data-text="CYBERPUNK EDITION • NEURAL INTERFACE ACTIVE">CYBERPUNK EDITION • NEURAL INTERFACE ACTIVE</div>
+    </div>
+  </div>
+  <div class="meta">
+    <div class="timer">SYSTEM TIME <span id="timer">90:00</span></div>
+  </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="panel left">
+        <!-- LOGIN -->
+        <div id="loginCard" class="card cyber-card">
+          <div class="card-head">
+            <h2 class="cyber-title">SYSTEM ACCESS</h2>
+            <div class="muted cyber-text">AUTHENTICATION REQUIRED: <code>KELAS_ABSEN</code></div>
+          </div>
+
+          <div class="form">
+            <label class="cyber-label">CLASS IDENTIFICATION
+              <select id="classSelect" class="cyber-input">
+                <option value="">-- SELECT CLASS --</option>
+                <option>ARISTOTELES</option><option>BATUTAH</option><option>CELCIUS</option>
+                <option>DEWEY</option><option>ENGELS</option><option>FISHER</option>
+                <option>GALILEO</option><option>HAZEN</option>
+              </select>
+            </label>
+
+            <label class="cyber-label">ATTENDANCE NUMBER
+              <select id="absenSelect" class="cyber-input"></select>
+            </label>
+
+            <label class="cyber-label">OPERATOR ID
+              <input id="userName" type="text" placeholder="OPTIONAL IDENTIFIER" class="cyber-input" />
+            </label>
+
+            <label class="cyber-label">ACCESS CODE
+              <input id="pwd" type="password" placeholder="GALILEO_3" class="cyber-input" />
+            </label>
+
+            <div class="row">
+              <button class="btn cyber-btn primary" onclick="startTokenFlow()">INITIATE SYSTEM</button>
+              <button class="btn cyber-btn ghost" onclick="helpLogin()">HELP</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOKEN -->
+        <div id="tokenCard" class="card cyber-card" style="display:none;">
+          <div class="card-head">
+            <h3 class="cyber-title">NEURAL TOKEN VERIFICATION</h3>
+            <div class="muted cyber-text">TOKEN CYCLES EVERY 60 SECONDS</div>
+          </div>
+
+          <div class="token-area">
+            <div class="token-bubble cyber-token">
+              <div id="tokenValue" class="token-val cyber-glow">— — —</div>
+              <div class="muted small cyber-text">REMAINING: <span id="tokenTimer">01:00</span></div>
+            </div>
+
+            <div class="token-form">
+              <input id="tokenInput" placeholder="ENTER 6-DIGIT TOKEN" maxlength="8" class="cyber-input" />
+              <div class="row" style="margin-top:8px;">
+                <button class="btn cyber-btn primary" onclick="verifyToken()">VERIFY</button>
+                <button class="btn cyber-btn ghost" onclick="cancelToken()">ABORT</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXAM -->
+        <div id="examCard" class="card cyber-card exam" style="display:none;">
+          <div class="exam-head">
+            <div>
+              <div class="muted cyber-text">ACTIVE OPERATOR</div>
+              <div id="studentLabel" class="strong cyber-glow">-</div>
+            </div>
+            <div class="controls">
+              <label class="muted cyber-text"><input id="autosave" type="checkbox" /> AUTO-SAVE</label>
+            </div>
+          </div>
+
+          <div class="question-card cyber-question">
+            <div class="qmeta cyber-text">QUERY <span id="qIndex">1</span> / 30</div>
+            <div id="questionText" class="qtext cyber-text">-</div>
+
+            <div id="optionsList" class="options"></div>
+
+            <div class="qfoot">
+              <div>
+                <button class="btn cyber-btn ghost" onclick="prevQ()">← PREVIOUS</button>
+                <button class="btn cyber-btn primary" onclick="nextQ()">NEXT →</button>
+              </div>
+              <div class="muted small cyber-text">NEURAL INPUT: <code>A</code>-<code>E</code>, <code>←</code>/<code>→</code></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULT + REVIEW -->
+        <div id="resultAndReview" style="display:none;">
+          <div class="card cyber-card result">
+            <h2 class="cyber-title">SYSTEM ANALYSIS COMPLETE</h2>
+            
+            <!-- Score Display dengan Animasi -->
+            <div class="score-container">
+              <div class="score-display">
+                <div class="final-score cyber-glow" id="finalScore">0</div>
+                <div class="score-label">FINAL SCORE</div>
+              </div>
+              
+              <div class="stats-grid">
+                <div class="stat-item correct-stat">
+                  <div class="stat-icon">✓</div>
+                  <div class="stat-content">
+                    <div class="stat-value cyber-glow" id="correctCount">0</div>
+                    <div class="stat-label">CORRECT</div>
+                  </div>
+                  <div class="stat-bar">
+                    <div class="stat-progress correct-progress"></div>
+                  </div>
+                </div>
+                
+                <div class="stat-item wrong-stat">
+                  <div class="stat-icon">✗</div>
+                  <div class="stat-content">
+                    <div class="stat-value cyber-glow" id="wrongCount">0</div>
+                    <div class="stat-label">ERRORS</div>
+                  </div>
+                  <div class="stat-bar">
+                    <div class="stat-progress wrong-progress"></div>
+                  </div>
+                </div>
+                
+                <div class="stat-item blank-stat">
+                  <div class="stat-icon">—</div>
+                  <div class="stat-content">
+                    <div class="stat-value cyber-glow" id="blankCount">0</div>
+                    <div class="stat-label">NULL</div>
+                  </div>
+                  <div class="stat-bar">
+                    <div class="stat-progress blank-progress"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row" style="justify-content:center;margin-top:20px;">
+              <button class="btn cyber-btn ghost" onclick="retake()">REINITIALIZE</button>
+              <button class="btn cyber-btn primary" onclick="startReview()">VIEW ANALYSIS</button>
+            </div>
+          </div>
+
+          <div id="reviewCard" class="card cyber-card review" style="display:none; margin-top:12px;">
+            <div class="review-head">
+              <div>
+                <div class="muted cyber-text">DATA ANALYSIS — QUERY <span id="revIndex">1</span> / 30</div>
+                <div id="revQuestion" class="rev-q strong cyber-text">-</div>
+              </div>
+              <div>
+                <button class="btn cyber-btn ghost" onclick="closeReview()">TERMINATE</button>
+              </div>
+            </div>
+
+            <div id="revOpts" class="rev-opts"></div>
+
+            <div id="revAnswerBox" class="rev-answer-box"></div>
+            <div id="revExplain" class="rev-explain cyber-text"></div>
+
+            <div class="rev-controls">
+              <button class="btn cyber-btn ghost" onclick="revPrev()">← PREVIOUS</button>
+              <button class="btn cyber-btn ghost" onclick="revNext()">NEXT →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIDEBAR - Hanya muncul di halaman exam -->
+      <aside class="panel right" id="sidebarPanel" style="display:none;">
+        <div class="card cyber-card side">
+          <div class="side-top">
+            <div class="muted cyber-text">SYSTEM STATUS</div>
+            <div class="badge cyber-badge" id="countAnswered">0</div>
+          </div>
+          <div class="muted small cyber-text">PENDING: <span id="countUnanswered">30</span></div>
+          
+          <!-- Timer Section -->
+          <div class="timer-section cyber-timer">
+            <div class="timer-label cyber-text">TIME REMAINING</div>
+            <div class="timer-display cyber-glow" id="sidebarTimer">90:00</div>
+          </div>
+          
+          <!-- Navigation Grid -->
+          <div class="nav-grid-side" id="navGridSide"></div>
+          
+          <!-- Submit Button -->
+          <button class="submit-button cyber-submit" onclick="submitExam()">
+            <span class="cyber-icon">⚡</span> TRANSMIT DATA
+          </button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
